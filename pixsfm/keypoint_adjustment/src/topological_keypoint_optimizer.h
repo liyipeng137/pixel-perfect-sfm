@@ -3,14 +3,7 @@
 #include "_pixsfm/src/helpers.h"
 
 #include <ceres/ceres.h>
-#include <colmap/base/projection.h>
-#include <colmap/base/reconstruction.h>
-#include <colmap/optim/bundle_adjustment.h>
-#include <colmap/util/alignment.h>
 #include <colmap/util/logging.h>
-#include <colmap/util/misc.h>
-#include <colmap/util/threading.h>
-#include <colmap/util/timer.h>
 #include <colmap/util/types.h>
 
 #include "features/src/featuremap.h"
@@ -22,8 +15,6 @@
 #include "base/src/interpolation.h"
 #include "util/src/log_exceptions.h"
 #include "util/src/types.h"
-
-#include "residuals/src/featuremetric.h"
 
 #include "base/src/graph.h"
 #include "keypoint_adjustment/src/keypoint_adjustment_options.h"

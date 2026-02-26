@@ -8,11 +8,8 @@ namespace py = pybind11;
 #include "_pixsfm/src/helpers.h"
 
 #include "base/bindings.cc"
-#include "bundle_adjustment/bindings.cc"
 #include "features/bindings.cc"
 #include "keypoint_adjustment/bindings.cc"
-#include "localization/bindings.cc"
-#include "residuals/bindings.cc"
 #include "util/bindings.cc"
 
 #include "util/src/types.h"
@@ -23,10 +20,7 @@ namespace py = pybind11;
 
 void bind_base(py::module&);
 void bind_keypoint_adjustment(py::module&);
-void bind_bundle_adjustment(py::module&);
-void bind_localization(py::module&);
 void bind_features(py::module&);
-void bind_residuals(py::module&);
 void bind_util(py::module&);
 
 namespace pixsfm {
@@ -47,18 +41,12 @@ PYBIND11_MODULE(_pixsfm, m) {
 
   pybind11::module_ f = m.def_submodule("_features");
   pybind11::module_ b = m.def_submodule("_base");
-  pybind11::module_ ba = m.def_submodule("_bundle_adjustment");
   pybind11::module_ ka = m.def_submodule("_keypoint_adjustment");
-  pybind11::module_ loc = m.def_submodule("_localization");
-  pybind11::module_ res = m.def_submodule("_residuals");
   pybind11::module_ util = m.def_submodule("_util");
 
   bind_base(b);
   bind_keypoint_adjustment(ka);
-  bind_bundle_adjustment(ba);
-  bind_localization(loc);
   bind_features(f);
-  bind_residuals(res);
   bind_util(util);
 }
 

@@ -17,12 +17,11 @@ import pyceres  # noqa F403
 from ._pixsfm import *  # noqa F403
 
 from . import (  # noqa F403
-    base, features, bundle_adjustment, keypoint_adjustment,
-    extract, localization, util, cpplog
+    base, features, keypoint_adjustment, extract, util, cpplog
 )
 
 cpplog.level = 1  # do not log DEBUG
-pyceres.glog.minloglevel = 4
+pyceres.logging.minloglevel = 4
 
 
 def set_debug():

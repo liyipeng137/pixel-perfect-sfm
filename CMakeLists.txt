@@ -29,19 +29,14 @@ endif()
 ################################################################################
 # find_package(CUDA ${CUDA_MIN_VERSION} REQUIRED) #not-required
 find_package(Eigen3 3.3 REQUIRED)
+find_package(Ceres REQUIRED)
 find_package(COLMAP REQUIRED)
 
 ################################################################################
 # Select correct C/C++ standard
 ################################################################################
-if (${CERES_VERSION} VERSION_LESS "2.2.0")
-    set(CMAKE_CXX_STANDARD 14)
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14")
-else()
-    set(CMAKE_CXX_STANDARD 17)
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
-endif()
-
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 
 ################################################################################
@@ -86,23 +81,12 @@ add_definitions("-DBOOST_TEST_DYN_LINK")
 # file(MAKE_DIRECTORY ${TEMP_INCLUDE_DIR})
 
 set(PIXSFM_INCLUDE_DIRS
-  ${HDF5_INCLUDE_DIRS}
-  ${EIGEN3_INCLUDE_DIR}
   ${PROJECT_SOURCE_DIR}
-  ${FREEIMAGE_INCLUDE_DIRS}
-  ${CERES_INCLUDE_DIRS}
-  ${COLMAP_INCLUDE_DIRS}
-)
-
-set(PIXSFM_LINK_DIRS
-  ${COLMAP_LINK_DIRS}
 )
 
 set(PIXSFM_EXTERNAL_LIBRARIES
-  ${CERES_LIBRARIES}
-  ${FREEIMAGE_LIBRARIES}
-  ${COLMAP_LIBRARIES}
-  ${HDF5_C_LIBRARIES}
+  Ceres::ceres
+  colmap::colmap
 )
 
 set(PIXSFM_INTERNAL_LIBRARIES
@@ -116,8 +100,6 @@ include_directories(
     pixsfm
     ${PIXSFM_INCLUDE_DIRS}
 )
-
-link_directories(${PIXSFM_LINK_DIRS})
 
 set(PYBIND11_INSTALL ON)
 add_subdirectory(third-party)
@@ -192,4 +174,3 @@ configure_file("${CMAKE_CURRENT_SOURCE_DIR}/cmake/CMakeUninstall.cmake.in"
                IMMEDIATE @ONLY)
 add_custom_target(uninstall COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/CMakeUninstall.cmake)
 set_target_properties(uninstall PROPERTIES FOLDER ${CMAKE_TARGETS_ROOT_FOLDER})
-

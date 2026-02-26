@@ -13,11 +13,21 @@ from .base import interpolation_default_conf
 from .configs import parse_config_path, default_configs
 from .features import FeatureManager
 from .features.extractor import FeatureExtractor
-from .bundle_adjustment import BundleAdjuster
 from .keypoint_adjustment import KeypointAdjuster, build_matching_graph
 from .util.colmap import (
     read_keypoints_from_db, read_matches_from_db, write_keypoints_to_db
 )
+
+try:
+    from .bundle_adjustment import BundleAdjuster
+except Exception:  # pragma: no cover - optional in KA-only builds
+    BundleAdjuster = None
+
+
+def _build_ba_default_conf():
+    if BundleAdjuster is None:
+        return {"apply": False}
+    return BundleAdjuster.default_conf
 
 
 class PixSfM:
@@ -31,7 +41,7 @@ class PixSfM:
             "interpolation": "${..interpolation}",
         },
         "BA": {
-            **BundleAdjuster.default_conf,
+            **_build_ba_default_conf(),
             "interpolation": "${..interpolation}",
         },
     })
@@ -54,7 +64,15 @@ class PixSfM:
         if self.extractor is None:
             self.extractor = FeatureExtractor(self.conf.dense_features)
         self.keypoint_adjuster = KeypointAdjuster.create(self.conf.KA)
-        self.bundle_adjuster = BundleAdjuster.create(self.conf.BA)
+        self.bundle_adjuster = None
+        if self.conf.BA.get("apply", False):
+            self.bundle_adjuster = self._create_bundle_adjuster()
+
+    def _create_bundle_adjuster(self):
+        if BundleAdjuster is None:
+            raise RuntimeError(
+                "Bundle adjustment is unavailable in this KA-only build.")
+        return BundleAdjuster.create(self.conf.BA)
 
     def run_ka(
             self,
@@ -85,6 +103,8 @@ class PixSfM:
             image_dir: Path,
             cache_path: Optional[Path] = None,
             feature_manager: Optional[FeatureManager] = None):
+        if self.bundle_adjuster is None:
+            self.bundle_adjuster = self._create_bundle_adjuster()
         cache_path = self.resolve_cache_path(cache_path)
         if feature_manager is None:
             feature_manager = extract.features_from_reconstruction(

@@ -4,6 +4,7 @@ PIXSFM_ADD_SOURCES(
     src/keypoint_optimizer.h
     src/topological_keypoint_optimizer.h
     src/featuremetric_keypoint_optimizer.h
+    src/featuremetric_2d_cost.h
     src/keypoint_adjustment_options.h src/keypoint_adjustment_options.cc
 )
 

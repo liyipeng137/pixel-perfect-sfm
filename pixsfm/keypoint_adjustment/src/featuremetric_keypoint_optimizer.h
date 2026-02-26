@@ -2,7 +2,7 @@
 #include "keypoint_adjustment/src/topological_keypoint_optimizer.h"
 
 #include "features/src/featureview.h"
-#include "residuals/src/featuremetric.h"
+#include "keypoint_adjustment/src/featuremetric_2d_cost.h"
 
 #include "base/src/callbacks.h"
 #include "base/src/parallel_optimizer.h"

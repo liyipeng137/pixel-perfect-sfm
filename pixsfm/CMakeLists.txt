@@ -4,10 +4,7 @@ add_subdirectory(base)
 add_subdirectory(util)
 add_subdirectory(features)
 add_subdirectory(keypoint_adjustment)
-add_subdirectory(bundle_adjustment)
-add_subdirectory(localization)
 # add_subdirectory(exe)
-add_subdirectory(residuals)
 
 add_subdirectory(_pixsfm)
 
