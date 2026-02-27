@@ -31,6 +31,7 @@ endif()
 find_package(Eigen3 3.3 REQUIRED)
 find_package(Ceres REQUIRED)
 find_package(COLMAP REQUIRED)
+find_package(pybind11 CONFIG REQUIRED)
 
 ################################################################################
 # Select correct C/C++ standard
@@ -91,8 +92,6 @@ set(PIXSFM_EXTERNAL_LIBRARIES
 
 set(PIXSFM_INTERNAL_LIBRARIES
   HighFive
-  pybind11::module
-  pybind11::embed
 )
 
 include_directories(
@@ -100,6 +99,14 @@ include_directories(
     pixsfm
     ${PIXSFM_INCLUDE_DIRS}
 )
+
+# pybind11 headers are used by many core headers (e.g. _pixsfm/src/helpers.h)
+# while compiling the static pixsfm library, so expose include paths globally.
+if(DEFINED pybind11_INCLUDE_DIRS)
+  include_directories(${pybind11_INCLUDE_DIRS})
+elseif(DEFINED pybind11_INCLUDE_DIR)
+  include_directories(${pybind11_INCLUDE_DIR})
+endif()
 
 set(PYBIND11_INSTALL ON)
 add_subdirectory(third-party)

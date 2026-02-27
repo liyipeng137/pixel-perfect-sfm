@@ -13,6 +13,25 @@
     - `refine_hloc.PixSfM.refine_keypoints` 现有参数顺序保持不变。
   - 待用户验证
     - 使用本地 COLMAP 3.13 / pyceres 2.6 编译并运行 KA smoke case。
+  - 2026-02-27（构建问题跟进）
+    - 已根据用户构建日志修复 COLMAP 3.13 头文件路径变更：
+      - `colmap/util/math.h` -> `colmap/math/math.h`
+    - 已根据用户构建日志修复 Python 3.12 + pybind11 兼容问题路径：
+      - third-party 构建改为 `find_package(pybind11 CONFIG REQUIRED)`，不再使用仓库内旧版 pybind11 子模块。
+      - `setup.py` 自动注入 `-Dpybind11_DIR=$(python -c 'import pybind11; print(pybind11.get_cmake_dir())')`。
+      - 移除对 `pybind11::module/embed` 的显式链接，改由 `pybind11_add_module` 处理模块链接。
+    - 已根据最新日志修复 pybind11 target 作用域问题：
+      - 将 `find_package(pybind11 CONFIG REQUIRED)` 从 `third-party/CMakeLists.txt` 提升到顶层 `CMakeLists.txt`。
+      - 原因：在子目录查找会导致 `pybind11::module/lto` 对兄弟目录 `pixsfm` 不可见，触发 `pybind11Tools.cmake` 报错。
+    - 已根据最新日志修复 `pybind11/embed.h` 缺失问题：
+      - 在顶层 `CMakeLists.txt` 为全局编译显式注入 `pybind11_INCLUDE_DIRS`（或 `pybind11_INCLUDE_DIR`）；
+      - 原因：`_pixsfm/src/helpers.h` 被 `pixsfm` 静态库多个头文件间接包含，不能只依赖 `_pixsfm` 模块 target 的 include 传递。
+    - 已根据最新日志修复一批编译阻断问题：
+      - `features/src/featuremap.cc`：修复 `THROW_CHECK(!p2D_idx_to_h5id_.empty())` 语句缺失分号导致的语法错误。
+      - `features/src/featureview.cc`：适配 COLMAP 3.13 `Point3D` 接口，将 `.Track()` 访问改为 `.track` 字段访问。
+    - 已根据最新日志修复 pybind11 3.0 绑定接口兼容问题：
+      - `keypoint_adjustment/bindings.cc`：移除 `def_readwrite("loss", ...)` 上的 `py::keep_alive<1, 2>()`（pybind11 3.0 对 `def_property/def_readwrite` 不再支持 keep_alive）。
+    - 下一步继续按用户新日志滚动修复其余接口差异。
 
 ## 目标
 - 让 `pixsfm` 在新版依赖下可用，聚焦 **KA-only** 场景。

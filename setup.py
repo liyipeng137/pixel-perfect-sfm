@@ -61,6 +61,14 @@ class CMakeBuild(build_ext):
                       '-DPYTHON_EXECUTABLE=' + sys.executable,
                       '-DTESTS_ENABLED=OFF']
 
+        # Python 3.12+ requires recent pybind11; use the environment package
+        # instead of vendored third-party submodule.
+        try:
+            import pybind11
+            cmake_args.append(f"-Dpybind11_DIR={pybind11.get_cmake_dir()}")
+        except Exception:
+            pass
+
         avx2_enabled = os.environ.get("AVX2_ENABLED")
         if avx2_enabled is not None:
             cmake_args.append(f"-DAVX2_ENABLED={avx2_enabled}")
@@ -125,3 +133,8 @@ setup(
     include_package_data=True,
     package_data={'': ['configs/*.yaml']},
 )
+
+# build for find pybind11 in system
+# export PYTHON=/usr/bin/python3.12
+# export CMAKE_ARGS="-Dpybind11_DIR=$($PYTHON -m pybind11 --cmakedir)"
+# $PYTHON -m pip install -e . --no-build-isolation

@@ -22,3 +22,5 @@ datasets/*
 
 pyceres*
 colmap*
+Hierarchical-Localization*
+*.log
