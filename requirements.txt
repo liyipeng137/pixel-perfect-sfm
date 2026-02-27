@@ -1,8 +1,30 @@
+# ceres 2.2.0
+# colmap 3.13.0
+
+# apt remove -y 'libmkl*' 'intel-mkl*'
+# apt remove libopenblas-dev  libopenblas0-pthread
+# apt-get install libopenblas-openmp-dev libopenblas0-openmp
+# ldconfig
+# install mkl on system
+# apt update -y; apt install -y wget gnupg
+# cd /tmp
+# wget https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+# # add to your apt sources keyring so that archives signed with this key will be trusted.
+# apt-key add GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+# # remove the public key
+# rm GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+# # Configure the APT client to use Intel’s repository:
+# echo "deb https://apt.repos.intel.com/oneapi all main" | tee /etc/apt/sources.list.d/oneAPI.list
+# apt update -y
+# apt-get install intel-oneapi-mkl intel-oneapi-mkl-devel
+
+
+pybind11==3.0.1
 pycolmap==3.13.0
+numpy==1.26.1
 pyceres==2.6
 torch>=1.7
 torchvision>=0.8
-numpy
 tqdm>=4.36.0
 matplotlib
 plotly
@@ -10,4 +32,3 @@ scipy
 h5py
 omegaconf
 packaging
-pybind11==3.0.2
